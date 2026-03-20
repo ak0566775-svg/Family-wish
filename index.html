@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak - Muhammad Awais</title>
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark-bg: #0f172a;
+            --light-bg: #fffcf2;
+            --text-dark: #1e293b;
+            --text-light: #f8fafc;
+            --accent-purple: #4c1d95;
+            --soft-gold: #fdf2f8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            transition: all 0.5s ease;
+        }
+
+        body {
+            overflow: hidden;
+            background: var(--dark-bg);
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 10px var(--gold), 0 0 20px var(--gold); }
+            50% { text-shadow: 0 0 20px #fff, 0 0 30px var(--gold); }
+        }
+
+        /* --- CSS Shapes --- */
+        .moon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            box-shadow: 15px 10px 0 0 var(--gold);
+            position: absolute;
+            top: 50px;
+            right: 50px;
+            filter: blur(1px);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        .lantern {
+            width: 40px;
+            height: 60px;
+            background: var(--gold);
+            position: relative;
+            margin: 20px auto;
+            border-radius: 5px;
+            clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
+            box-shadow: 0 0 20px var(--gold);
+        }
+
+        /* --- Page Layout --- */
+        .page {
+            display: none;
+            height: 100vh;
+            width: 100vw;
+            padding: 40px 20px;
+            text-align: center;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .active { display: flex; animation: fadeIn 0.8s forwards; }
+
+        .dark-theme { background: var(--dark-bg); color: var(--text-light); }
+        .light-theme { background: var(--light-bg); color: var(--text-dark); border: 15px solid var(--soft-gold); }
+
+        .content-box {
+            max-width: 600px;
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        h1 { font-size: 2.5rem; margin-bottom: 20px; color: var(--gold); animation: glow 3s infinite; }
+        h2 { font-size: 1.8rem; margin-bottom: 15px; color: var(--gold); }
+        p { font-size: 1.1rem; line-height: 1.6; margin-bottom: 20px; }
+
+        /* --- Buttons --- */
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: 2px solid var(--gold);
+            background: transparent;
+            color: var(--gold);
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--gold);
+            color: #000;
+            box-shadow: 0 0 20px var(--gold);
+            transform: scale(1.05);
+        }
+
+        .surprise-text { display: none; margin-top: 20px; font-weight: bold; font-style: italic; color: var(--gold); }
+
+        /* --- Arabesque Pattern Decoration --- */
+        .pattern {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.05;
+            pointer-events: none;
+            background-image: radial-gradient(var(--gold) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Stars Background (Visible on Dark Themes) -->
+    <div id="star-container"></div>
+
+    <!-- Page 1: Home -->
+    <section id="page1" class="page active dark-theme">
+        <div class="moon"></div>
+        <div class="pattern"></div>
+        <div class="content-box">
+            <h1>Eid Mubarak to My Beloved Family 🌙✨</h1>
+            <p>To my dear Father, Mother, Aiman, Amaan, Haseeb, and Ammar.</p>
+            <p>Welcome to a digital journey of love and gratitude crafted just for you.</p>
+            <button class="btn" onclick="nextPage(2)">Start the Celebration</button>
+        </div>
+    </section>
+
+    <!-- Page 2: Sisters -->
+    <section id="page2" class="page light-theme">
+        <div class="content-box">
+            <h2>To My Dear Sisters: Aiman & Amaan 🌸</h2>
+            <p>You both are the brightness of our home. Your laughter makes every Eid special. May this day bring you as much joy as you have brought into my life.</p>
+            <p>Keep shining and keep being the amazing souls you are.</p>
+            <div class="btn-container">
+                <button class="btn" onclick="nextPage(1)">Back</button>
+                <button class="btn" onclick="nextPage(3)">Next: To My Father</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 3: Father -->
+    <section id="page3" class="page dark-theme">
+        <div class="lantern"></div>
+        <div class="content-box">
+            <h2>Abbu Jaan ❤️</h2>
+            <p>Your strength is our foundation, and your guidance is our light. Thank you for everything you do for us. On this blessed day, I pray for your health, happiness, and long life.</p>
+            <p>Eid Mubarak to the best father in the world.</p>
+            <div class="btn-container">
+                <button class="btn" onclick="nextPage(2)">Back</button>
+                <button class="btn" onclick="nextPage(4)">Next: To My Mother</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 4: Mother -->
+    <section id="page4" class="page light-theme">
+        <div class="content-box">
+            <h2>Ami Jaan 💖</h2>
+            <p>Heaven lies under your feet, but your love resides in our hearts. Thank you for your endless sacrifices and for making every Eid feast so full of love.</p>
+            <p>May Allah bless you with infinite smiles today and always.</p>
+            <div class="btn-container">
+                <button class="btn" onclick="nextPage(3)">Back</button>
+                <button class="btn" onclick="nextPage(5)">Next: To My Brothers</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 5: Brothers -->
+    <section id="page5" class="page dark-theme">
+        <div class="content-box">
+            <h2>Haseeb & Ammar 🤜🤛</h2>
+            <p>To my partners in crime and my pillars of support! Eid is incomplete without our banter, our prayers together, and our shared joy.</p>
+            <p>May we always stay united and continue to make great memories. (Don't forget my Eidi! 😉)</p>
+            <div class="btn-container">
+                <button class="btn" onclick="nextPage(4)">Back</button>
+                <button class="btn" onclick="nextPage(6)">Family Together</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 6: Unity -->
+    <section id="page6" class="page light-theme">
+        <div class="content-box">
+            <h2>The Power of Unity 🏠</h2>
+            <p>A family is like a circle of love that never ends. We have seen ups and downs, but we always have each other. This Eid, let’s celebrate the beautiful bond that Allah has gifted us.</p>
+            <p>We are not just a family; we are a team of hearts.</p>
+            <div class="btn-container">
+                <button class="btn" onclick="nextPage(5)">Back</button>
+                <button class="btn" onclick="nextPage(7)">Islamic Spirit</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 7: Spirit -->
+    <section id="page7" class="page dark-theme">
+        <div class="lantern" style="float: left;"></div>
+        <div class="lantern" style="float: right;"></div>
+        <div class="content-box">
+            <h2>The Spirit of Eid 🕌</h2>
+            <p>Eid-ul-Fitr is a reward for our patience and prayers. It is a time of forgiveness, charity, and spiritual renewal. Let's keep the essence of Ramadan alive in our hearts throughout the year.</p>
+            <p>May our prayers be accepted.</p>
+            <div class="btn-container">
+                <button class="btn" onclick="nextPage(6)">Back</button>
+                <button class="btn" onclick="nextPage(8)">Memories</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 8: Memories -->
+    <section id="page8" class="page light-theme">
+        <div class="content-box">
+            <h2>Walking Down Memory Lane 🎞️</h2>
+            <p>Do you remember the Eids when we were younger? The excitement of new clothes, the rushing to the Masjid, and the competition of who gets the most Eidi!</p>
+            <p>Those moments are treasures I carry with me every single day.</p>
+            <div class="btn-container">
+                <button class="btn" onclick="nextPage(7)">Back</button>
+                <button class="btn" onclick="nextPage(9)">Gratitude</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 9: Gratitude -->
+    <section id="page9" class="page dark-theme">
+        <div class="content-box">
+            <h2>Gratitude 🤲</h2>
+            <p>I feel so blessed to be born into this family. Thank you, Allah, for giving me parents who care, sisters who inspire, and brothers who protect.</p>
+            <p>My life is beautiful because of all of you.</p>
+            <div class="btn-container">
+                <button class="btn" onclick="nextPage(8)">Back</button>
+                <button class="btn" onclick="nextPage(10)">Our Promises</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 10: Promises -->
+    <section id="page10" class="page light-theme">
+        <div class="content-box">
+            <h2>My Promise to You 🤝</h2>
+            <p>I promise to always be there for you. I promise to cherish our bond and to honor the values our parents taught us. No matter where life takes us, we will always come home to each other.</p>
+            <p>Together forever, Insha'Allah.</p>
+            <div class="btn-container">
+                <button class="btn" onclick="nextPage(9)">Back</button>
+                <button class="btn" onclick="nextPage(11)">A Surprise...</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 11: Surprise Start -->
+    <section id="page11" class="page dark-theme">
+        <div class="content-box">
+            <h2>Wait... There's More! 🎁</h2>
+            <p>I have a few little surprises hidden for you. Are you ready to see them?</p>
+            <button class="btn" onclick="nextPage(12)">Click for a Special Surprise 🌟</button>
+        </div>
+    </section>
+
+    <!-- Page 12: Surprise 1 -->
+    <section id="page12" class="page light-theme">
+        <div class="content-box">
+            <h2 id="msg1">Surprise #1</h2>
+            <button class="btn" onclick="reveal('s1')">Reveal Message</button>
+            <p id="s1" class="surprise-text">"Family is the compass that guides us. It is the inspiration to reach great heights, and our comfort when we occasionally falter."</p>
+            <div class="btn-container">
+                <button class="btn" onclick="nextPage(13)">Another Surprise 💖</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 13: Surprise 2 -->
+    <section id="page13" class="page dark-theme">
+        <div class="content-box">
+            <h2>Surprise #2</h2>
+            <button class="btn" onclick="reveal('s2')">Reveal Special Dua</button>
+            <p id="s2" class="surprise-text">"Ya Allah, keep my family safe, keep our hearts united, and fill our home with the light of Iman and the scent of Jannah."</p>
+            <div class="btn-container">
+                <button class="btn" onclick="nextPage(14)">Final Surprise 🌙</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 14: Final Surprise -->
+    <section id="page14" class="page light-theme">
+        <div class="content-box">
+            <h2>Final Message 💌</h2>
+            <p>This website was created with every bit of love I have for you. I hope it brought a smile to your faces today.</p>
+            <h1 style="font-size: 2rem;">Eid Mubarak My Amazing Family!</h1>
+            <p>With endless love,<br><strong>Muhammad Awais 💛</strong></p>
+            <div class="btn-container">
+                <button class="btn" onclick="nextPage(15)">One Last Quote</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 15: Quote -->
+    <section id="page15" class="page dark-theme">
+        <div class="moon"></div>
+        <div class="content-box">
+            <p style="font-style: italic; font-size: 1.5rem;">"He is the One Who sends down tranquility into the hearts of the believers."</p>
+            <p>— Surah Al-Fath [48:4]</p>
+            <button class="btn" onclick="nextPage(1)">Back to Start</button>
+        </div>
+    </section>
+
+    <script>
+        // Page Navigation
+        function nextPage(pageNumber) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show requested page
+            const targetPage = document.getElementById('page' + pageNumber);
+            targetPage.classList.add('active');
+
+            // Scroll to top
+            targetPage.scrollTop = 0;
+        }
+
+        // Surprise Reveal
+        function reveal(id) {
+            const element = document.getElementById(id);
+            element.style.display = 'block';
+            element.style.animation = 'fadeIn 1.5s forwards';
+        }
+
+        // Generate Stars
+        const starContainer = document.getElementById('star-container');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>
